@@ -58,7 +58,7 @@ if you want to implement new languages, you'll need to create a new .json in ass
 :numbered: 
 === "Sample"
 
-The purpose is a simple one, after being authenticated, we need to load a table, and be able
+The purpose is very simple, after being authenticated, we need to load a table, and be able
 to do the basic operations with a database, like adding, modifying or deleting.
 
 In order to do this, we have 2 main providers, "sample"-bussiness and "sample"store, the first are the addresses
