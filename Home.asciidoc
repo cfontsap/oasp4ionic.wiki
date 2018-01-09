@@ -20,8 +20,11 @@ from a database.
 
 Unpack the basic package at the workspace folder of your oasp4j project, then generate with cobigen the desired 
 functionality. Now to connect your device to the backend, you need to change the serverPath.ts with the ip of your
-backend, you can connect both of your devices (meaning server and mobile) to the same network and then checking your
-ip with ipconfig. Another solution is figuring out the server external ip.
+backend service.
+
+In order to test your application in your smartphone, the best solution is to connect both your server and the testing device to the same network, and then checking your backend service ip with ipconfig, after that deploy on your mobile device.
+
+You'll need to figure out the external ip or to use your smartphone wifi access point functionality if the previous solution didn't work.
 
 :numbered:
 == App
