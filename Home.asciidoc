@@ -18,7 +18,7 @@ from a database.
 :numbered: 
 == How to use
 
-Unpack de basic package at the workspace folder of your oasp4j project, then generate with cobigen the desired 
+Unpack the basic package at the workspace folder of your oasp4j project, then generate with cobigen the desired 
 functionality. Now to connect your device to the backend, you need to change the serverPath.ts with the ip of your
 backend, you can connect both of your devices (meaning server and mobile) to the same network and then checking your
 ip with ipconfig. Another solution is figuring out the server external ip.
