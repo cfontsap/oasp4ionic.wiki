@@ -40,9 +40,9 @@ diferent providers (called services in angular).
 :numbered:
 === Aplication services
 
-First we find the exported url found in assets, serverPath.ts. This file only has the address we're connecting with the aplication.
+First we have the exported URL of the backend service in the assets folder, serverPath.ts. This file only has the address we're connecting with the application.
 
-Secondly we have bussiness-operator.ts, a service whose purpose is building the different addresses needed in the aplication, it obviously relies on serverPath.
+Secondly we have business-operator.ts, a service whose purpose is building the different paths needed in the application. Obviously, relies on the URL of serverPath.ts .
 
 In auth-Service we manage the state of authentication of the user, and the storage of the jwt token, necessary for authenthication after the login.
 
