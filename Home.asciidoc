@@ -13,8 +13,16 @@
 indexterm:[Introduction]
 
 This template is a very basic template for the framework ionic, with very basic and functional 
-features which include a login and optionally, a grid, with basic actions such as add, modify, or delete an item
-in the grid, with the corresponding calls to the back end.
+features that include a login and several optionall choices, such as i18n, a grid with basic actions such as add, modify, or delete an item
+from a database.
+
+:numbered: 
+== How to use
+
+Unpack de basic package at the workspace folder of your oasp4j project, then generate with cobigen the desired 
+functionality. Now to connect your device to the backend, you need to change the serverPath.ts with the ip of your
+backend, you can connect both of your devices (meaning server and mobile) to the same network and then checking your
+ip with ipconfig. Another solution is figuring out the server external ip.
 
 :numbered:
 == App
@@ -30,27 +38,26 @@ diferent providers (called services in angular).
 :numbered:
 === Aplication services
 
-First we find the exported member found in assets, serverPath.ts, here we only have the address we're connecting the aplication.
-By default i set it at localhost:8081, this will only work in the computer, to test it on your mobile device, you'll need to have them
-both at the same network and modify the serverPath with the ip address of the backend service.
+First we find the exported url found in assets, serverPath.ts. This file only has the address we're connecting with the aplication.
 
-Then we have bussiness-operator.ts, a management of the addresses of the diferent services the backend has.
+Secondly we have bussiness-operator.ts, a service whose purpose is building the different addresses needed in the aplication, it obviously relies on serverPath.
 
-In auth-Service we manage the state of authentication of the user, as well as storing the token the server will give to us when authenticated.
+In auth-Service we manage the state of authentication of the user, and the storage of the jwt token, necessary for authenthication after the login.
 
 There is an interceptor implemented in httpinterceptor.ts, his only role in the template application is to modify the messages we send 
-by adding the stored token in auth-Service (in case we have one)
+by setting the jwt token stored in auth-Service in the headers of the messages out.
 
-loginProvider is a ts that just returns a promise.
+loginProvider is a service that builds the http petition and returns it as a promise.
 
 :numbered:
 === Application component
 
 There is only one component used globally in the application, the header component, as its name suggests 
-his purpose is to service as header for the diferent pages. It uses the menu content defined in app.html (along its functionality) as well as 
-managing the logout and the internalization service (translation service).
+his purpose is to service as header for the main pages. It has a menu button, whose content is defined in app.html, 
+and its functionality is defined in app.component.ts, two buttons for language changes that hide depending on the current
+language and the logout button.
 
-if you want to implement new languages, you'll need to create a new .json in assets/i18n with the new language and put a new button here.
+For the implementation of new languages you'll need to define a new .json in assets/i18n and a new button.
 
 :numbered:
 == Pages
@@ -58,8 +65,8 @@ if you want to implement new languages, you'll need to create a new .json in ass
 :numbered: 
 === "Sample"
 
-The purpose is very simple, after being authenticated, we need to load a table, and to be able
-to do basic operations with a database, like adding, modifying or deleting a selected item (with a checkbox in this case).
+The purpose is simple, we need to load a table from a backend service, and to be able
+to do the basic operations with it, like adding, modifying or deleting.
 
 In order to do this, we have 2 main providers, "sample"-bussiness and "sample"store, the first are the addresses
 to the rest sample service, the second one, is merely storage for the "table".
@@ -74,7 +81,8 @@ So for example, to do a new operation (such as inspect) you need to add a new bu
 
 Needless to say, popup dialogs are translated when called by checking the current language.
 
-Finally, a simple infinite scrolling is already implemented in "sample".ts 
+Finally, a simple infinite scrolling is already implemented in "sample".ts.
+ 
 
 :numbered:
 === Login
@@ -86,6 +94,7 @@ authenticating, for testing purpose the form already is set with username = wait
 === Home
 
 Another simple page, with a bit of text, and an image, this is just an example page or "welcome" page.
-Images and "custom" icons must be included in the corresponding folders in the assets folder found in src.
+Images and "custom" icons must be included in the corresponding folders in the assets\images or assets\icons
+folders found in src.
 
 
