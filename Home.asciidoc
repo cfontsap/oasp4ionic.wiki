@@ -12,7 +12,7 @@
 == Introduction
 indexterm:[Introduction]
 
-This is a very basic template for the ionic framework, with very basic functionality that include a login and several optional choices, such as i18n, a grid with basic actions such as add, modify, or delete an item
+This is a very basic template for the ionic framework, with very basic functionalities that include a login and several optional choices, such as i18n, a grid with basic actions such as add, modify, or delete an item
 from a database.
 
 :numbered: 
