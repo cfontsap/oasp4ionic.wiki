@@ -67,18 +67,18 @@ For the implementation of new languages you'll need to define a new .json in ass
 :numbered: 
 === "Sample"
 
-The purpose is simple, we need to load a table from a backend service, and to be able
-to do the basic operations with it, like adding, modifying or deleting.
+The purpose is simple, we need to load a table from a backend service, and being able to
+do basic operations with it, which are adding, modifying or deleting.
 
-In order to do this, we have 2 main providers, "sample"-bussiness and "sample"store, the first are the addresses
-to the rest sample service, the second one, is merely storage for the "table".
+In order to achieve this, we have 2 main providers, "sample"-bussiness and "sample"store, the first manages and builds the different paths our service uses on the rest service.
+The second one, is merely storage for the "table" data, in case we had to limit the amount of data we receive from the server.
 
-"sample".ts contains the table, and imports the component "sample"-operations, a simple list of buttons
-with the different operations, this component, manages the functionality of the buttons, and calls for
-"sample"-operations-dialog with diferent parameters depending on wich button was clicked.
+"sample" contains the table, and imports the component "sample"-operations, a simple list of buttons (called fav buttons)
+with the different operations. this component, manages the functionality of the buttons, and calls for
+"sample"-operations-dialog with different parameters (which are used to build the proper dialog) depending on which button was clicked.
 
-So for example, to do a new operation (such as inspect) you need to add a new button in "sample-operations"
-, implement its functionality and then modify "sample-operations-dialog" to accomodate this new view
+So, for example, to do a new operation (such as inspect) you need to add a new button in "sample-operations"
+, implement its functionality and then modify "sample-operations-dialog" to accommodate this new view
 (or implement a new one).
 
 Needless to say, popup dialogs are translated when called by checking the current language.
